@@ -1,0 +1,25 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a
+  class="nav-link flex items-center gap-2 text-xl px-4 py-2 font-medium text-white transition-colors duration-200 hover:bg-white hover:text-pink-600"
+  href={href}
+  data-active="false"
+>
+  <slot name="icon-left" />
+  <slot />
+  <slot name="icon-right" />
+</a>
+
+<style>
+  @reference "tailwindcss";
+
+  .nav-link[data-active="true"] {
+    @apply bg-white text-pink-600;
+  }
+</style>

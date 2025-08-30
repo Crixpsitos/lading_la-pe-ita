@@ -1,16 +1,22 @@
 ---
-
+import HomeSection from "../components/sections/HomeSection.astro";
+import Layout from "../layout/Layout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Inicio | La peñita" description="Página de inicio de La peñita">
+  <HomeSection />
+  <section
+    id="events"
+    style="height: 400px; background: #fff0f6; padding: 2rem;"
+  >
+    <h2>Eventos</h2>
+    <p>Aquí va el resto del sitio.</p>
+  </section>
+  <section
+    id="about"
+    style="height: 400px; background: #fff0f6; padding: 2rem;"
+  >
+    <h2>Sobre nosotros</h2>
+    <p>Aquí va el resto del sitio.</p>
+  </section>
+</Layout>

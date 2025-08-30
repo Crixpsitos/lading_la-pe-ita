@@ -1,0 +1,76 @@
+---
+import House from "@lucide/astro/icons/house";
+import Navlinks from "./Navlinks.astro";
+
+const NAVLINKS = [
+  {
+    label: "Inicio",
+    href: "#home",
+    icon: House,
+  },
+  {
+    label: "Menu",
+    href: "#menu",
+  },
+  {
+    label: "Eventos",
+    href: "#events",
+  },
+  {
+    label: "Sobre nosotros",
+    href: "#about",
+  },
+  {
+    label: "Contacto",
+    href: "#contact",
+  },
+];
+---
+
+<nav id="navbar">
+  <ul class="flex items-center gap-8 text-lg m-0 p-0 list-none">
+    {
+      NAVLINKS.map(({ label, href, icon: Icon }) => (
+        <li>
+          <Navlinks href={href}>
+            {label}
+            {Icon && <Icon slot="icon-left" size={22} />}
+          </Navlinks>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll("#navbar .nav-link");
+
+  const setActive = (id: string) => {
+    navLinks.forEach((link) => link.setAttribute("data-active", "false"));
+    const activeLink = document.querySelector(
+      `#navbar .nav-link[href="#${id}"]`
+    );
+    if (activeLink) activeLink.setAttribute("data-active", "true");
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    {
+      root: null,
+      rootMargin: "-45% 0px -45% 0px",
+      threshold: 0,
+    }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+  window.addEventListener("DOMContentLoaded", () => {
+    const hash = location.hash.replace("#", "");
+    if (hash) setActive(hash);
+    else if (sections[0]) setActive(sections[0].id);
+  });
+</script>

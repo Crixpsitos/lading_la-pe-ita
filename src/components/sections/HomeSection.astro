@@ -1,0 +1,127 @@
+---
+import Image from "astro/components/Image.astro";
+import thumbleFresasCrema from "@/assets/img/thumble-fresas-crema.jpg?url";
+import thumbleMiniDonas from "@/assets/img/thumble-mini-donas.jpg?url";
+import thumbleObleas from "@/assets/img/thumble-obleas.webp?url";
+import HeroSectionImage from "@/assets/img/HeroImage.jpg?url";
+import { PartyPopper, CupSoda, Star } from "@lucide/astro";
+---
+
+<section
+  id="home"
+  class="py-16 px-4 md:px-10 grid grid-cols-1 md:grid-cols-3 gap-y-12 md:gap-x-8 items-center"
+>
+  <div class="space-y-6 text-center md:text-left">
+    <div class="inline-block">
+      <h4 class="font-semibold text-2xl md:text-3xl">
+        La <strong class="text-pink-500">Peñita</strong>
+      </h4>
+      <div class="h-[4px] w-2/3 mx-auto md:mx-0 mt-1 rounded-2xl bg-gray-300">
+      </div>
+    </div>
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+      Un sabor <span class="text-pink-500">Unico y especial.</span>
+    </h1>
+    <p class="text-gray-400 text-lg md:text-xl mb-2">
+      Hacemos todo lo posible para que tus clientes disfruten de nuestro dulce
+      encanto.
+    </p>
+    <p class="text-gray-400 text-lg md:text-xl">
+      Cada producto está elaborado con dedicación y los mejores ingredientes,
+      garantizando una experiencia única en cada bocado.
+    </p>
+    <p class="text-gray-400 text-lg md:text-xl">
+      Descubre el sabor especial que solo <span
+        class="text-pink-500 font-semibold">La Peñita</span
+      > puede ofrecer.
+    </p>
+    <div class="flex space-x-4 justify-center md:justify-start">
+      <Image
+        src={thumbleFresasCrema}
+        alt="Thumble Fresas Crema"
+        width={82}
+        height={82}
+        class="rounded-full w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 lg:w-16 lg:h-16 xl:w-20 xl:h-20 object-cover"
+      />
+      <Image
+        src={thumbleMiniDonas}
+        alt="Thumble Mini Donas"
+        width={82}
+        height={82}
+        class="rounded-full w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 lg:w-16 lg:h-16 xl:w-20 xl:h-20 object-cover"
+      />
+      <Image
+        src={thumbleObleas}
+        alt="Thumble Obleas"
+        width={82}
+        height={82}
+        class="rounded-full w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 lg:w-16 lg:h-16 xl:w-20 xl:h-20 object-cover"
+      />
+    </div>
+  </div>
+  <div class="flex justify-center items-center order-first md:order-none">
+    <div class="w-[400px] h-[700px] overflow-hidden rounded-full shadow-lg">
+      <Image
+        src={HeroSectionImage}
+        alt="Hero Section Image"
+        width={300}
+        height={700}
+        class="object-cover w-full h-full"
+      />
+    </div>
+  </div>
+  <div class="text-center md:text-left items-start">
+    <div class="space-y-3 text-gray-700 inline-block text-left">
+      <div
+        class="flex items-center gap-6 p-4 bg-gradient-to-r from-pink-50 to-purple-50 rounded-xl shadow-md transition transform hover:scale-105 hover:shadow-xl hover:from-purple-50 hover:to-pink-100"
+      >
+        <span
+          class="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 text-white shadow-lg transition transform hover:rotate-6 hover:scale-110"
+        >
+          <PartyPopper size={28} />
+        </span>
+
+        <p class="text-xl md:text-2xl font-semibold text-gray-800 leading-snug">
+          Servimos en <span class="text-pink-600">todo tipo</span> de eventos
+        </p>
+      </div>
+
+      <div
+        class="flex items-center gap-6 p-4 bg-gradient-to-r from-pink-50 to-yellow-50 rounded-xl shadow-md transition transform hover:scale-105 hover:shadow-xl hover:from-yellow-50 hover:to-pink-100"
+      >
+        <span
+          class="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-pink-400 to-yellow-400 text-white shadow-lg transition transform hover:rotate-6 hover:scale-110"
+        >
+          <CupSoda size={28} />
+        </span>
+
+        <p class="text-xl md:text-2xl font-semibold text-gray-800 leading-snug">
+          Gran variedad de <span class="text-pink-600">comida dulce</span> para tus
+          eventos
+        </p>
+      </div>
+      <div
+        class="flex items-center gap-6 p-4 bg-gradient-to-r from-yellow-50 to-pink-50 rounded-xl shadow-md transition transform hover:scale-105 hover:shadow-xl hover:from-pink-100 hover:to-yellow-100"
+      >
+        <span
+          class="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-yellow-400 to-pink-400 text-white shadow-lg transition transform hover:rotate-6 hover:scale-110"
+        >
+          <Star size={28} />
+        </span>
+
+        <p class="text-xl md:text-2xl font-semibold text-gray-800 leading-snug">
+          Lo <span class="text-pink-600">mejor</span> que puedes probar
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <a
+        href="#Contacto"
+        class="bg-pink-500 text-white font-semibold px-6 py-3 rounded-full shadow hover:bg-pink-600 transition"
+      >
+        Contactanos
+      </a>
+    </div>
+  </div>
+</section>
